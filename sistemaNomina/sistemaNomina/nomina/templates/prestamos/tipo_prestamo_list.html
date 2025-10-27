@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Tipos de Préstamo{% endblock %}
+
+{% block content %}
+<h2>Tipos de Préstamo</h2>
+
+<a href="{% url 'prestamos:tipo_prestamo_create' %}" class="btn">➕ Nuevo Tipo de Préstamo</a>
+
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>Descripción</th>
+            <th>Tasa (%)</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for tipo in tipos %}
+        <tr>
+            <td>{{ tipo.descripcion }}</td>
+            <td>{{ tipo.tasa }}</td>
+            <td>
+                <a href="{% url 'prestamos:tipo_prestamo_update' tipo.id %}">✏️ Editar</a> |
+                <a href="{% url 'prestamos:tipo_prestamo_delete' tipo.id %}">🗑️ Eliminar</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3">No hay tipos de préstamo registrados.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<br>
+<a href="{% url 'prestamos:prestamo_list' %}">⬅️ Volver a Préstamos</a>
+{% endblock %}

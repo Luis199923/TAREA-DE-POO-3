@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{% if form.instance.pk %}Editar Sobretiempo{% else %}Registrar Nuevo Sobretiempo{% endif %}{% endblock %}
+
+{% block content %}
+<div class="page-center">
+  <div class="glass p-4 maxw-700">
+    <h2 class="mb-4">{% if form.instance.pk %}Editar Sobretiempo{% else %}Registrar Nuevo Sobretiempo{% endif %}</h2>
+
+    {% if form.errors %}
+      <ul style="color:red;">
+      {% for field in form %}
+        {% for error in field.errors %}
+          <li>{{ field.label }}: {{ error }}</li>
+        {% endfor %}
+      {% endfor %}
+      {% for error in form.non_field_errors %}
+          <li>{{ error }}</li>
+      {% endfor %}
+      </ul>
+    {% endif %}
+
+    <form method="post" class="nice-form">
+        {% csrf_token %}
+
+        <p>
+            <label>Empleado:</label>
+            {{ form.empleado }}
+        </p>
+
+        <p>
+            <label>Tipo de Sobretiempo:</label>
+            {{ form.tipo_sobretiempo }}
+        </p>
+
+        <p>
+            <label>Número de Horas:</label>
+            {{ form.numero_horas }}
+        </p>
+
+        <p>
+            <label>Fecha de Registro:</label>
+            {{ form.fecha_registro }}
+        </p>
+
+        <button type="submit" class="btn-fancy blue">💾 Guardar</button>
+    </form>
+
+    <a href="{% url 'sobretiempo:sobretiempo_list' %}" class="btn-fancy gray sm mt-3 d-inline-block">⬅️ Volver</a>
+  </div>
+</div>
+{% endblock %}

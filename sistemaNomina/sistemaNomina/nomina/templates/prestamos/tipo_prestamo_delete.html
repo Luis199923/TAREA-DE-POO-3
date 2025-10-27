@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Eliminar Tipo de Préstamo{% endblock %}
+
+{% block content %}
+<h2>¿Seguro que deseas eliminar este tipo de préstamo?</h2>
+
+<p><strong>Descripción:</strong> {{ tipo.descripcion }}</p>
+<p><strong>Tasa:</strong> {{ tipo.tasa }}%</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" style="color: red;">🗑️ Eliminar</button>
+    <a href="{% url 'prestamos:tipo_prestamo_list' %}">Cancelar</a>
+</form>
+{% endblock %}

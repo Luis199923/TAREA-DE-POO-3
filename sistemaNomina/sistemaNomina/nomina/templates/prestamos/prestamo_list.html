@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Lista de Préstamos{% endblock %}
+
+{% block content %}
+<h2>Lista de Préstamos</h2>
+
+<a href="{% url 'prestamos:prestamo_create' %}" class="btn">➕ Nuevo Préstamo</a>
+
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>Empleado</th>
+            <th>Tipo</th>
+            <th>Fecha</th>
+            <th>Monto</th>
+            <th>Interés</th>
+            <th>Total a Pagar</th>
+            <th>Cuota Mensual</th>
+            <th>Saldo</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for prestamo in prestamos %}
+        <tr>
+            <td>{{ prestamo.empleado.nombre }}</td>
+            <td>{{ prestamo.tipo_prestamo.descripcion }}</td>
+            <td>{{ prestamo.fecha_prestamo }}</td>
+            <td>${{ prestamo.monto }}</td>
+            <td>{{ prestamo.interes }}%</td>
+            <td>${{ prestamo.monto_pagar }}</td>
+            <td>${{ prestamo.cuota_mensual }}</td>
+            <td>${{ prestamo.saldo }}</td>
+            <td>
+                <a href="{% url 'prestamos:prestamo_update' prestamo.id %}">✏️ Editar</a> |
+                <a href="{% url 'prestamos:prestamo_delete' prestamo.id %}">🗑️ Eliminar</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="9">No hay préstamos registrados.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<br>
+<a href="{% url 'prestamos:tipo_prestamo_list' %}" class="btn">⚙️ Ver Tipos de Préstamo</a>
+{% endblock %}

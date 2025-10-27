@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Eliminar Préstamo{% endblock %}
+
+{% block content %}
+<h2>¿Estás seguro de eliminar este préstamo?</h2>
+
+<p><strong>Empleado:</strong> {{ prestamo.empleado.nombre }}</p>
+<p><strong>Monto:</strong> ${{ prestamo.monto }}</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" style="color: red;">🗑️ Eliminar definitivamente</button>
+    <a href="{% url 'prestamos:prestamo_list' %}">Cancelar</a>
+</form>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Listado de Sobretiempos{% endblock %}
+
+{% block content %}
+<h2>Listado de Sobretiempos</h2>
+
+<form method="get" class="nice-form" style="margin-bottom:1rem;">
+    <label>Empleado:</label>
+    <input type="text" name="empleado" value="{{ request.GET.empleado }}">
+
+    <label>Tipo de Sobretiempo:</label>
+    <select name="tipo">
+        <option value="">Todos</option>
+        {% for tipo in tipos %}
+        <option value="{{ tipo.id }}" {% if request.GET.tipo == tipo.id|stringformat:"s" %}selected{% endif %}>
+            {{ tipo.descripcion }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <label>Fecha Inicio:</label>
+    <input type="date" name="fecha_inicio" value="{{ request.GET.fecha_inicio }}">
+    
+    <label>Fecha Fin:</label>
+    <input type="date" name="fecha_fin" value="{{ request.GET.fecha_fin }}">
+
+    <button class="btn-fancy blue sm" type="submit">Filtrar</button>
+</form>
+
+<table class="table table-gradient table-dark">
+    <thead>
+        <tr>
+            <th>Empleado</th>
+            <th>Tipo</th>
+            <th>Horas</th>
+            <th>Valor</th>
+            <th>Fecha</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in sobretiempos %}
+        <tr>
+            <td>{{ s.empleado.nombre }}</td>
+            <td>{{ s.tipo_sobretiempo.descripcion }}</td>
+            <td class="text-end">{{ s.numero_horas }}</td>
+            <td class="text-end">{{ s.valor }}</td>
+            <td>{{ s.fecha_registro }}</td>
+            <td>
+                <a href="{% url 'sobretiempo:sobretiempo_update' s.id %}" class="btn-fancy green sm">Editar</a>
+                <a href="{% url 'sobretiempo:sobretiempo_delete' s.id %}" class="btn-fancy gray sm">Eliminar</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" class="empty-cell empty-text">No hay registros de sobretiempos</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="{% url 'sobretiempo:sobretiempo_create' %}" class="btn-fancy blue">➕ Nuevo Sobretiempo</a>
+{% endblock %}

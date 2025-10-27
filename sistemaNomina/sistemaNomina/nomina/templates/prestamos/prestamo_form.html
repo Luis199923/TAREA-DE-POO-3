@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Registrar Préstamo{% endblock %}
+
+{% block content %}
+<h2>{% if form.instance.pk %}Editar Préstamo{% else %}Registrar Nuevo Préstamo{% endif %}</h2>
+
+{% if form.errors %}
+  <ul style="color:red;">
+  {% for field in form %}
+    {% for error in field.errors %}
+      <li>{{ field.label }}: {{ error }}</li>
+    {% endfor %}
+  {% endfor %}
+  {% for error in form.non_field_errors %}
+      <li>{{ error }}</li>
+  {% endfor %}
+  </ul>
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+    
+    <p>
+        <label for="id_empleado">Empleado:</label>
+        {{ form.empleado }}
+    </p>
+
+    <p>
+        <label for="id_tipo_prestamo">Tipo de Préstamo:</label>
+        {{ form.tipo_prestamo }}
+    </p>
+
+    <p>
+        <label for="id_monto">Monto:</label>
+        {{ form.monto }}
+    </p>
+
+    <p>
+        <label for="id_interes">Interés (%):</label>
+        {{ form.interes }}
+    </p>
+
+    <p>
+        <label for="id_numero_cuotas">Número de Cuotas:</label>
+        {{ form.numero_cuotas }}
+    </p>
+
+    <p>
+        <label for="id_bono">Bono:</label>
+        {{ form.bono }}
+    </p>
+
+    <p>
+        <label for="id_fecha_prestamo">Fecha del Préstamo:</label>
+        {{ form.fecha_prestamo }}
+    </p>
+
+    <button type="submit">💾 Guardar</button>
+</form>
+
+<a href="{% url 'prestamos:prestamo_list' %}">⬅️ Volver</a>
+{% endblock %}

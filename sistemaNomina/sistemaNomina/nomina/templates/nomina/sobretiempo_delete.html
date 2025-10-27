@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Eliminar Sobretiempo{% endblock %}
+
+{% block content %}
+<h2>Eliminar Sobretiempo</h2>
+
+<p>¿Está seguro de eliminar el sobretiempo de <strong>{{ sobretiempo.empleado.nombre }}</strong> registrado el <strong>{{ sobretiempo.fecha_registro }}</strong>?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn-fancy red sm">Eliminar</button>
+    <a href="{% url 'sobretiempo:sobretiempo_list' %}" class="btn-fancy gray sm">Cancelar</a>
+</form>
+{% endblock %}
